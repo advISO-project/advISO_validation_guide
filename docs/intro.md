@@ -1,7 +1,91 @@
-## Introduction
-
-This guide provides practical guidance for laboratories seeking to validate bioinformatics pipelines in accordance with [ISO 15189:2022](https://www.iso.org/standard/76677.html).
-
-The standard requires laboratories to demonstrate, through objective evidence, that an examination method is fit for its intended use before it is applied to patient samples. For a bioinformatics pipeline, this means showing that it reliably produces results that meet pre-established performance criteria for the clinical or public health question it is intended to answer.
-
-The guide takes a laboratory through this process from start to finish: defining performance criteria, developing a validation plan, curating test datasets, performing and reporting the validation, and assessing whether the pipeline remains fit for purpose once in routine use.
+```{raw} html
+<div class="gh-hero">
+  <div class="gh-in">
+    <div class="gh-meta"><p class="gh-kicker">advISO Validation Guide</p><span class="gh-rel"></span><span class="gh-dev">In development</span></div>
+    <p class="gh-h">Evidence that your pipeline is fit for purpose</p>
+    <p class="gh-lead">A practical guide to validating bioinformatics pipelines in laboratories working toward accreditation under <a href="https://www.iso.org/standard/76677.html" target="_blank" rel="noopener">ISO 15189</a>, from setting performance criteria to keeping a pipeline fit for purpose once it is in use.</p>
+    <div class="gh-cta">
+      <a class="gh-btn " href="pages/1_background.html">Start reading &rarr;</a>
+      <a class="gh-btn gh-ghost" href="pages/1_background.html#worked-example">See the worked example</a>
+    </div>
+  </div>
+  <div class="gh-band"></div>
+</div>
+<div class="gh-stats">
+  <div><b>5</b><span>steps, from performance criteria to ongoing assessment</span></div>
+  <div><b>8</b><span>performance characteristics, defined for bioinformatics</span></div>
+  <div><b>1</b><span>worked example, followed through every step</span></div>
+</div>
+<p class="gh-sub">A bioinformatics pipeline sits between the sequencing data and the result a clinician or public health team acts on. Yet it does not validate like a wet laboratory assay: it is a chain of tools, it changes often, and good reference materials are scarce. This guide sets out a consistent approach to validation and verification, grounded in the requirements of ISO 15189.</p>
+<div class="gh-inside">
+  <p class="gh-inside-h">What's inside</p>
+  <div class="gh-groups" style="grid-template-columns:repeat(3,1fr)">
+    <div class="gh-group"><p class="gh-gh">Why validation matters</p>
+      <a href="pages/1_background.html"><span class="gh-n" style="background:#5B6472">1</span><span><b>Background</b><small>Why pipelines need validating, and the worked example.</small></span></a>
+      <a href="pages/2_scope_definitions.html"><span class="gh-n" style="background:#1D6492">2</span><span><b>Scope and definitions</b><small>Validation, verification and what gets measured.</small></span></a>
+    </div>
+    <div class="gh-group"><p class="gh-gh">Planning a validation</p>
+      <a href="pages/3_performance_criteria.html"><span class="gh-n" style="background:#C25A16">3</span><span><b>Performance criteria</b><small>Setting acceptance criteria before any code is written.</small></span></a>
+      <a href="pages/4_validation_planning.html"><span class="gh-n" style="background:#2E8A5B">4</span><span><b>Developing a validation plan</b><small>What to agree before testing starts.</small></span></a>
+      <a href="pages/5_validation_datasets.html"><span class="gh-n" style="background:#3164A3">5</span><span><b>Validation datasets</b><small>Test data when real samples are scarce.</small></span></a>
+    </div>
+    <div class="gh-group"><p class="gh-gh">Doing it, and keeping it valid</p>
+      <a href="pages/6_validation_execution.html"><span class="gh-n" style="background:#4F6D8F">6</span><span><b>Performing a validation</b><small>Testing, reporting and sign-off.</small></span></a>
+      <a href="pages/7_ongoing_assessment.html"><span class="gh-n" style="background:#0F7C78">7</span><span><b>Ongoing fitness for purpose</b><small>Triggers, verification and revalidation.</small></span></a>
+      <a href="pages/8_summary.html"><span class="gh-n" style="background:#3F4A5A">8</span><span><b>Summary</b><small>The key points, as a quick reference.</small></span></a>
+    </div>
+  </div>
+</div>
+<a class="gh-series" href="https://adviso-guide-series.readthedocs.io/"><img src="_static/images/series_pillars.svg" alt="The ISO 15189 temple, with the validation and verification pillar highlighted"><span><small>Part of the advISO Guide Series</small><b>The validation and verification pillar of ISO 15189</b>One of five guides, each covering a part of ISO 15189, all built around the same Pathogen Exemplar worked example.<em>Explore the series &rarr;</em></span></a>
+<style>
+body:has(.gh-hero) .rst-content h1:first-of-type { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+.gh-hero { background:#22324A; border-radius:14px; overflow:hidden; margin:0 0 18px; }
+.gh-in { padding:34px 34px 28px; background:radial-gradient(circle at 95% 0%, rgba(110,173,254,0.30), transparent 55%); }
+.rst-content p.gh-kicker { font-size:14px; font-weight:700; letter-spacing:.04em; color:#6EADFE; margin:0 0 8px; }
+.rst-content p.gh-h { font-family:"Roboto Slab", Georgia, serif; font-size:32px; line-height:1.2; font-weight:700; color:#fff; margin:0 0 14px; max-width:640px; }
+.rst-content p.gh-lead { font-size:17px; line-height:1.6; color:#D6DEE9; margin:0 0 22px; max-width:660px; }
+.rst-content .gh-hero a { color:#fff; text-decoration:underline; text-decoration-color:rgba(255,255,255,.4); }
+.gh-cta { display:flex; gap:10px; flex-wrap:wrap; }
+.rst-content a.gh-btn { background:#fff; color:#22324A !important; font-weight:700; padding:10px 18px; border-radius:8px; text-decoration:none !important; }
+.rst-content a.gh-btn:hover { background:#EDF6FF; }
+.rst-content a.gh-ghost { background:transparent; color:#fff !important; border:1px solid rgba(255,255,255,.45); }
+.rst-content a.gh-ghost:hover { background:rgba(255,255,255,.1); }
+.gh-band { height:6px; background:#6EADFE; }
+.rst-content p.gh-sub { color:#404040; margin:0 0 18px; }
+.gh-inside { background:#fff; border:1px solid #E3E6EA; border-radius:12px; padding:16px 22px 12px; margin:0 0 22px; }
+.rst-content p.gh-inside-h { font-weight:700; color:#3164A3; text-transform:uppercase; letter-spacing:.06em; font-size:12.5px; margin:0 0 6px; }
+@media (max-width:720px) { .rst-content p.gh-h { font-size:26px; } .gh-in { padding:26px 22px 22px; } }
+.rst-content ol.lp-path, .lp-path { list-style:none !important; margin:0 !important; padding:0 !important; }
+.rst-content .lp-path li, .lp-path li { margin:0 !important; list-style:none !important; }
+.lp-path a { display:flex; gap:14px; align-items:flex-start; padding:8px 10px; margin-left:-10px; border-radius:10px; text-decoration:none !important; color:inherit !important; }
+.lp-path a:hover { background:#EDF6FF; }
+.lp-num { flex:0 0 34px; height:34px; border-radius:50%; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.lp-path strong { display:block; color:#14171C; font-size:105%; }
+.lp-path span.lp-d { color:#555D6A; }
+body:has(.gh-hero) [role="navigation"][aria-label="Page navigation"] { display:none; }
+.gh-meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 8px; }
+.rst-content .gh-meta p.gh-kicker { margin:0; }
+.gh-rel { font-size:12.5px; color:#AEBBCC; }
+.gh-dev { font-size:10.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#22324A; background:#6EADFE; border-radius:10px; padding:2px 9px; }
+.gh-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 18px; }
+.gh-stats > div { background:#fff; border:1px solid #E3E6EA; border-radius:10px; padding:12px 16px; display:flex; gap:12px; align-items:center; }
+.gh-stats b { font-family:"Roboto Slab", Georgia, serif; font-size:34px; line-height:1; color:#3164A3; }
+.gh-stats span { font-size:13.5px; line-height:1.4; color:#404040; }
+.gh-groups { display:grid; gap:16px; }
+.gh-group { border-top:3px solid #DCEAF9; padding-top:8px; }
+.rst-content p.gh-gh { font-size:13px; font-weight:700; color:#14171C; margin:0 0 6px; }
+.rst-content .gh-group a { display:flex; gap:10px; align-items:flex-start; padding:7px 8px; margin:0 -8px; border-radius:8px; color:#404040 !important; text-decoration:none !important; }
+.rst-content .gh-group a:hover { background:#EDF6FF; }
+.gh-n { flex:0 0 26px; height:26px; border-radius:50%; color:#fff; font-weight:700; font-size:12.5px; display:flex; align-items:center; justify-content:center; }
+.gh-group b { display:block; color:#14171C; font-size:14px; line-height:1.3; }
+.gh-group small { display:block; font-size:12.5px; color:#6B7280; line-height:1.4; margin-top:2px; }
+@media (max-width:720px) { .gh-stats, .gh-groups { grid-template-columns:1fr !important; } }
+.rst-content a.gh-series { display:flex; gap:22px; align-items:center; background:#fff; border:1px solid #E3E6EA; border-radius:12px; padding:16px 20px; margin:0 0 24px; color:#404040 !important; text-decoration:none !important; }
+.rst-content a.gh-series:hover { border-color:#6EADFE; }
+.rst-content .gh-series img { width:240px; flex:0 0 240px; margin:0; }
+.gh-series small { display:block; font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#3164A3; }
+.gh-series b { display:block; color:#14171C; font-size:16px; margin:2px 0 4px; }
+.gh-series em { display:block; margin-top:6px; font-style:normal; font-weight:700; color:#3164A3; }
+@media (max-width:720px) { .rst-content a.gh-series { flex-direction:column; align-items:flex-start; } }
+</style>
+```
