@@ -1,0 +1,113 @@
+/* ---- Page banner and next/previous cards, shared across the advISO guides ---- */
+/* Colours come from --g-bright and --g-deep, set per guide in landing.css */
+
+body:has(.adv-pb) .rst-content .document h1:first-of-type { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); margin:0; }
+.adv-pb { background:#22324A; border-radius:12px; overflow:hidden; margin:0 0 26px; }
+.adv-pb-in { padding:20px 26px 18px; background:radial-gradient(circle at 96% 0%, color-mix(in srgb, var(--g-bright) 26%, transparent), transparent 55%); }
+.rst-content p.adv-pb-k { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13px; font-weight:700; letter-spacing:.03em; color:var(--g-bright); margin:0 0 6px !important; line-height:1.4; }
+.adv-pb-k .adv-pb-sec { font-weight:600; color:#AEBBCC; }
+.adv-pb-k .adv-pb-n { display:inline-flex; width:22px; height:22px; border-radius:50%; align-items:center; justify-content:center; color:#fff; font-size:12px; }
+.rst-content p.adv-pb-t { font-family:"Roboto Slab", Georgia, serif; font-size:27px; line-height:1.25 !important; font-weight:700; color:#fff; margin:0 !important; }
+.rst-content p.adv-pb-s { font-size:15.5px; line-height:1.5; color:#D6DEE9; margin:8px 0 0 !important; max-width:680px; }
+.adv-pb-bar { height:5px; background:rgba(255,255,255,.12); }
+.adv-pb-bar span { display:block; height:100%; background:var(--g-bright); }
+.adv-pb-solo .adv-pb-bar span { width:100%; }
+
+.rst-footer-buttons { display:none !important; }
+.adv-pn { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:34px 0 8px; }
+.rst-content a.adv-pn-c { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid #E3E6EA; border-radius:12px; padding:14px 16px; color:#404040 !important; text-decoration:none !important; }
+.rst-content a.adv-pn-c:hover { border-color:var(--g-bright); background:color-mix(in srgb, var(--g-bright) 7%, white); }
+.adv-pn-next { grid-column:2; justify-content:flex-end; text-align:right; }
+.adv-pn-c small { display:block; font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--g-deep); margin-bottom:2px; }
+.adv-pn-c b { display:block; color:#14171C; font-size:15px; line-height:1.35; }
+.adv-pn-n { flex:0 0 auto; min-width:30px; height:30px; padding:0 7px; box-sizing:border-box; border-radius:15px; color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+.adv-pn-sub { font-size:12px; letter-spacing:.01em; }
+.adv-pn-icon { background:color-mix(in srgb, var(--g-deep) 12%, white); color:var(--g-deep); padding:0; }
+.adv-pn-arrow { flex:0 0 auto; font-size:20px; color:var(--g-deep); }
+@media (max-width:720px) { .adv-pn { grid-template-columns:1fr; } .adv-pn-next { grid-column:1; } .rst-content p.rst-content p.adv-pb-t { font-size:23px; } }
+
+/* ---- Shared components: the same cards, tables, buttons, boxes and code across the advISO guides ---- */
+
+/* Cards and dropdowns (sphinx-design): one border, radius and header colour.
+   Coloured accent borders set by a guide still win, because they use !important. */
+:root { --sd-color-card-border: #E3E6EA; --sd-color-card-header: #F7F8FA; }
+.rst-content .sd-card { border-radius:12px !important; }
+.rst-content details.sd-dropdown { border-radius:12px !important; overflow:hidden; }
+.rst-content .sd-card-header { border-bottom-color:#EEF0F3 !important; }
+
+/* Tables: white, rounded, a light header row and hairline rules */
+.rst-content table.docutils { border:1px solid #E3E6EA !important; border-radius:10px; border-collapse:separate !important; border-spacing:0; overflow:hidden; background:#fff; margin-bottom:20px; }
+.rst-content table.docutils thead th { background:#F3F6FA !important; color:#14171C; font-weight:700; border:0 !important; border-bottom:1px solid #E3E6EA !important; }
+.rst-content table.docutils td, .rst-content table.docutils tbody th { border:0 !important; border-top:1px solid #EEF0F3 !important; background:#fff !important; }
+.rst-content table.docutils tbody tr:first-child td { border-top:0 !important; }
+.rst-content table.docutils tbody tr:hover td { background:#FAFBFC !important; }
+.rst-content table.docutils td + td, .rst-content table.docutils th + th { border-left:1px solid #F1F2F4 !important; }
+.wy-table-responsive { margin-bottom:20px; }
+.wy-table-responsive table.docutils { margin-bottom:0; }
+
+/* Buttons (sphinx-design): guide colour, rounded, bold */
+.rst-content .sd-btn { border-radius:8px !important; font-weight:700 !important; padding:8px 16px !important; }
+.rst-content .sd-btn-primary, .rst-content .sd-btn-primary:visited { background-color:var(--g-deep) !important; border-color:var(--g-deep) !important; color:#fff !important; }
+.rst-content .sd-btn-primary:hover { filter:brightness(.9); }
+.rst-content .sd-btn-outline-primary, .rst-content .sd-btn-outline-primary:visited { background:#fff !important; color:var(--g-deep) !important; border-color:color-mix(in srgb, var(--g-deep) 45%, white) !important; }
+.rst-content .sd-btn-outline-primary:hover { background:color-mix(in srgb, var(--g-bright) 10%, white) !important; }
+.rst-content .sd-btn .sd-octicon { fill:currentColor; }
+
+/* "In brief" box at the top of a page, in the guide's own colour */
+.rst-content .admonition.tip { background:color-mix(in srgb, var(--g-bright) 9%, white); border:1px solid color-mix(in srgb, var(--g-bright) 35%, white); border-radius:12px; padding:14px 20px 6px; margin:4px 0 26px; box-shadow:none; }
+.rst-content .admonition.tip > .admonition-title { background:transparent; color:var(--g-deep); padding:0; margin:0 0 6px; font-size:11.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+.rst-content .admonition.tip > .admonition-title::before { display:none; }
+.rst-content .admonition.tip ul { margin:0 0 8px !important; padding-left:18px !important; }
+.rst-content .admonition.tip ul.simple, .rst-content .admonition.tip > ul { margin-left:0 !important; }
+.rst-content .admonition.tip ul li { list-style:disc !important; margin:0 0 4px 0 !important; }
+.rst-content .admonition.tip li p { margin:0 !important; }
+.rst-content .admonition.tip p { margin:0 0 8px; }
+@media (max-width:720px) { .rst-content .admonition.tip { padding:12px 16px 4px; } }
+
+/* Boxes (admonitions): rounded, no shadow */
+.rst-content .admonition, .rst-content .note, .rst-content .warning, .rst-content .attention, .rst-content .important, .rst-content .seealso { border-radius:10px; overflow:hidden; box-shadow:none; }
+
+/* Figures: image and caption in one card */
+.rst-content figure { border:1px solid #E3E6EA; border-radius:12px; overflow:hidden; background:#fff; margin:1.2em auto 1.6em !important; }
+.rst-content figure > a, .rst-content figure > img { display:block; padding:14px 14px 10px; }
+.rst-content figure img { display:block; margin:0 auto !important; }
+.rst-content figure figcaption { background:#F7F8FA; border-top:1px solid #EEF0F3; padding:9px 14px; margin:0 !important; text-align:left; font-style:normal; font-size:14px; line-height:1.5; color:#555D6A; }
+.rst-content figure figcaption p { margin:0 !important; }
+
+/* Inline code: neutral, not the theme's red */
+.rst-content code.literal, .rst-content tt.literal { color:#30353D !important; background:#F3F5F7 !important; border:1px solid #E6E8EB !important; border-radius:4px; padding:1px 5px !important; font-size:84% !important; }
+.rst-content a code.literal { color:var(--g-deep) !important; }
+
+/* ---- On this page, key points and key-number tiles ---- */
+.adv-otp { background:#fff; border:1px solid #E3E6EA; border-radius:12px; padding:12px 18px 10px; margin:-8px 0 26px; }
+.rst-content p.adv-otp-h { font-size:11.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--g-deep); margin:0 0 6px !important; }
+.rst-content .adv-otp ol { columns:2; column-gap:28px; margin:0 !important; padding:0 0 0 22px !important; }
+.rst-content .adv-otp li { list-style:decimal !important; margin:0 0 4px !important; break-inside:avoid; font-size:14.5px; line-height:1.45; }
+.rst-content .adv-otp li::marker { color:var(--g-deep); font-weight:700; font-size:13px; }
+.rst-content .adv-otp a { color:#30353D; text-decoration:none; }
+.rst-content .adv-otp a:hover { color:var(--g-deep); text-decoration:underline; }
+.adv-stats { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:12px; margin:4px 0 22px; }
+.adv-stats > div { background:#fff; border:1px solid #E3E6EA; border-radius:10px; padding:12px 16px; display:flex; gap:12px; align-items:center; }
+.adv-stats b { font-family:"Roboto Slab", Georgia, serif; font-size:32px; line-height:1; color:var(--g-deep); }
+.adv-stats span { font-size:13.5px; line-height:1.4; color:#404040; }
+@media (max-width:720px) { .rst-content .adv-otp ol { columns:1; } }
+
+/* ---- Phones ---- */
+@media (max-width:720px) {
+  /* The page banner already shows where you are, so drop the breadcrumb bar */
+  [role="navigation"][aria-label="Page navigation"] { display:none; }
+  /* Wide tables scroll sideways inside their own box, not the whole page */
+  .rst-content .wy-table-responsive { overflow-x:auto !important; -webkit-overflow-scrolling:touch; margin-bottom:20px; }
+  .rst-content table.docutils { font-size:13.5px; }
+  .rst-content table.docutils td, .rst-content table.docutils th { padding:7px 9px !important; }
+  /* Number tiles: three across, number above the label */
+  .rst-content .adv-stats, .rst-content .gh-stats { grid-template-columns:none !important; grid-auto-flow:column !important; grid-auto-columns:1fr !important; gap:8px !important; }
+  .adv-stats > div, .gh-stats > div { flex-direction:column; align-items:flex-start !important; gap:4px !important; padding:10px 10px !important; }
+  .adv-stats b, .gh-stats b { font-size:26px !important; }
+  .adv-stats span, .gh-stats span { font-size:12px !important; line-height:1.35 !important; }
+  /* Banner and cards: a little tighter */
+  .adv-pb-in { padding:16px 18px 14px; }
+  .rst-content p.adv-pb-k { font-size:12px; }
+  .adv-otp { padding:10px 14px 8px; }
+  .rst-content .gh-series img, .gh-series img { flex:none !important; width:100% !important; max-width:340px; }
+}

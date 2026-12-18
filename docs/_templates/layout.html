@@ -1,0 +1,66 @@
+{% extends "!layout.html" %}
+{#- Guide colours for the shared page styles, set here so they are always present -#}
+{% block extrahead %}
+{{ super() }}
+<style>:root { --g-bright: {{ guide_color }}; --g-deep: {{ guide_color_deep }}; }</style>
+{% endblock %}
+{#- Guide switcher at the bottom of the sidebar, shared across the advISO Guide Series -#}
+{% block menu %}
+{{ super() }}
+<div class="adv-switch" role="navigation" aria-label="advISO Guide Series">
+  <p class="adv-switch-h"><span>advISO Guide Series</span><a href="https://adviso-guide-series.readthedocs.io/">All guides &rarr;</a></p>
+  <ul>
+    <li><a href="https://adviso-sop-guide.readthedocs.io/"><i style="background:#65C27C"></i>SOP Writing Guide</a></li>
+    <li><a href="https://adviso-audit-guide.readthedocs.io/"><i style="background:#D7A035"></i>Audit Guide</a></li>
+    <li><a href="https://adviso-competency-guide.readthedocs.io/"><i style="background:#F4877F"></i>Competency Guide</a></li>
+    <li class="adv-cur"><a href="{{ pathto(root_doc) }}"><i style="background:#6EADFE"></i>Validation Guide<small>this guide</small></a></li>
+    <li><a href="https://adviso-glossary.readthedocs.io/"><i style="background:#C592EA"></i>Glossary of Terms</a></li>
+    <li class="adv-soon"><span><i style="background:#00C3CC"></i>Good Coding Practice<small>coming soon</small></span></li>
+  </ul>
+</div>
+<style>
+.adv-switch { margin:22px 0 18px; padding:14px 0 0; border-top:1px solid rgba(255,255,255,.12); }
+.adv-switch-h { display:flex; justify-content:space-between; align-items:baseline; padding:0 1.618em; margin:0 0 6px; font-size:11.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#82B1E0; }
+.adv-switch-h a { text-transform:none; letter-spacing:0; font-weight:600; font-size:12px; color:#AEBBCC !important; }
+.adv-switch-h a:hover { color:#fff !important; }
+.adv-switch ul { list-style:none; margin:0; padding:0; }
+.adv-switch li a, .adv-switch li > span { display:flex; align-items:center; gap:9px; padding:5px 1.618em; font-size:13.5px; color:#C9D4E2; }
+.adv-switch li a:hover { background:#2C3E59; color:#fff; }
+.adv-switch i { width:9px; height:9px; border-radius:50%; flex:0 0 9px; }
+.adv-switch small { margin-left:auto; font-size:11px; color:#7F8DA3; }
+.adv-switch .adv-cur a { color:#fff; font-weight:700; background:rgba(255,255,255,.06); }
+.adv-switch .adv-soon > span { color:#7F8DA3; }
+</style>
+{% endblock %}
+
+{#- Page banner (top) and next/previous cards (bottom) on every page except the landing page -#}
+{% block document %}
+{%- if pagename != root_doc %}
+<div class="adv-pb{% if not adv_sec %} adv-pb-solo{% endif %}">
+  <div class="adv-pb-in">
+    <p class="adv-pb-k"><span>{{ guide_label }}</span>{% if adv_sec %}<span class="adv-pb-sec">Section {{ adv_sec.num }} of {{ adv_sec.total }}{% if adv_sec.parent %} &middot; {{ adv_sec.parent }}{% endif %}</span>{% endif %}</p>
+    <p class="adv-pb-t">{{ title|striptags|e }}</p>
+    {%- if adv_sec and adv_sec.summary %}<p class="adv-pb-s">{{ adv_sec.summary }}</p>{% endif %}
+  </div>
+  <div class="adv-pb-bar"><span style="width:{% if adv_sec %}{{ (100 * adv_sec.num / adv_sec.total)|round|int }}{% else %}100{% endif %}%"></span></div>
+</div>
+{%- if adv_toc %}
+<nav class="adv-otp" aria-label="On this page">
+  <p class="adv-otp-h">On this page</p>
+  <ol>{% for t, a in adv_toc %}<li><a href="#{{ a }}">{{ t|e }}</a></li>{% endfor %}</ol>
+</nav>
+{%- endif %}
+{%- endif %}
+{{ super() }}
+{%- macro adv_badge(c) -%}{%- if c.kind == "num" %}<span class="adv-pn-n{% if "." in c.num %} adv-pn-sub{% endif %}" style="background:{{ c.color }}">{{ c.num }}</span>{%- elif c.kind == "home" %}<span class="adv-pn-n adv-pn-icon"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 7.2 8 2l6 5.2V14H9.6v-3.8H6.4V14H2z" fill="currentColor"/></svg></span>{%- else %}<span class="adv-pn-n adv-pn-icon"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.5 8.5h4M6.5 11h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>{%- endif -%}{%- endmacro %}
+{%- if adv_prev or adv_next %}
+<nav class="adv-pn" aria-label="Previous and next pages">
+  {%- if adv_prev %}
+  <a class="adv-pn-c adv-pn-prev" href="{{ adv_prev.link|e }}" rel="prev"><span class="adv-pn-arrow">&larr;</span>{{ adv_badge(adv_prev) }}<span><small>Previous</small><b>{{ adv_prev.title|striptags|e }}</b></span></a>
+  {%- endif %}
+  {%- if adv_next %}
+  <a class="adv-pn-c adv-pn-next" href="{{ adv_next.link|e }}" rel="next"><span><small>Next</small><b>{{ adv_next.title|striptags|e }}</b></span>{{ adv_badge(adv_next) }}<span class="adv-pn-arrow">&rarr;</span></a>
+  {%- endif %}
+</nav>
+{%- endif %}
+{% endblock %}
